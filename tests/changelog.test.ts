@@ -1,0 +1,26 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { analisarLinha, analisarTexto, bumpSugerido, gerarChangelog, proximaVersao, resumir } from "../src/changelog.ts";
+import { executarDemo } from "../src/demo.ts";
+import { graficoSvg } from "../src/grafico.ts";
+test("parseia linha completa", () => { const c = analisarLinha("a1b2c3d|2026-12-14|feat(editor): modo foco")!;
+  assert.equal(c.tipo, "feat"); assert.equal(c.escopo, "editor"); assert.equal(c.quebra, false); });
+test("parseia quebra com !", () => assert.equal(analisarLinha("feat(api)!: novo formato")!.quebra, true));
+test("linha livre é ignorada", () => { const r = analisarTexto("oi\nfix: bug\n"); assert.equal(r.commits.length, 1); assert.equal(r.ignoradas.length, 1); });
+test("BREAKING CHANGE marca commit anterior", () => { const r = analisarTexto("feat: x\nBREAKING CHANGE: muda tudo\n");
+  assert.equal(r.commits[0].quebra, true); });
+test("bump major/minor/patch/nenhum", () => {
+  assert.equal(bumpSugerido(analisarTexto("feat!: x").commits), "major");
+  assert.equal(bumpSugerido(analisarTexto("feat: x").commits), "minor");
+  assert.equal(bumpSugerido(analisarTexto("fix: x").commits), "patch");
+  assert.equal(bumpSugerido(analisarTexto("docs: x").commits), "nenhum"); });
+test("proximaVersao", () => { assert.equal(proximaVersao("1.4.2", "major"), "2.0.0");
+  assert.equal(proximaVersao("v1.4.2", "minor"), "1.5.0"); assert.equal(proximaVersao("1.4.2", "patch"), "1.4.3"); });
+test("versão inválida lança", () => assert.throws(() => proximaVersao("1.4", "minor")));
+test("changelog agrupa em pt-BR", () => { const md = gerarChangelog(analisarTexto("feat: novo\nfix: bug").commits, "1.1.0", "2026-12-15");
+  assert.match(md, /## \[1\.1\.0\] — 2026-12-15/); assert.match(md, /### Adicionado/); assert.match(md, /### Corrigido/); });
+test("demo fixa: 12 commits, 2.0.0", () => { const d = executarDemo();
+  assert.equal(d.resumo.total, 12); assert.equal(d.proxima, "2.0.0"); assert.equal(d.resumo.quebras, 1);
+  assert.equal(d.resumo.porTipo.feat, 4); assert.equal(d.resumo.porTipo.fix, 3); });
+test("resumo escopos ordenados", () => assert.deepEqual(resumir(analisarTexto("feat(b): x\nfix(a): y").commits).autoresEscopo, ["a", "b"]));
+test("grafico determinístico", () => { assert.equal(graficoSvg(), graficoSvg()); assert.match(graficoSvg(), /12 commits/); });
