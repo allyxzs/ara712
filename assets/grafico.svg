@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="428" viewBox="0 0 820 428">
+<rect width="820" height="428" fill="#f4ead5"/>
+<text x="36" y="46" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#221a12">ARA 712 — commits por tipo</text>
+<text x="36" y="72" font-family="Georgia,serif" font-size="16" fill="#5a4a33">demo: 12 commits, 1 incompatível, 1.4.2 → 2.0.0 (major)</text>
+<text x="36" y="112" font-family="Georgia,serif" font-size="17" fill="#221a12">feat · Adicionado</text><rect x="250" y="92" width="420" height="26" fill="#8c2f1b"/><text x="682" y="112" font-family="Georgia,serif" font-size="17" fill="#221a12">4</text>
+<text x="36" y="156" font-family="Georgia,serif" font-size="17" fill="#221a12">fix · Corrigido</text><rect x="250" y="136" width="315" height="26" fill="#1f5c4d"/><text x="577" y="156" font-family="Georgia,serif" font-size="17" fill="#221a12">3</text>
+<text x="36" y="200" font-family="Georgia,serif" font-size="17" fill="#221a12">chore · Manutenção</text><rect x="250" y="180" width="105" height="26" fill="#b8860b"/><text x="367" y="200" font-family="Georgia,serif" font-size="17" fill="#221a12">1</text>
+<text x="36" y="244" font-family="Georgia,serif" font-size="17" fill="#221a12">docs · Documentação</text><rect x="250" y="224" width="105" height="26" fill="#33415c"/><text x="367" y="244" font-family="Georgia,serif" font-size="17" fill="#221a12">1</text>
+<text x="36" y="288" font-family="Georgia,serif" font-size="17" fill="#221a12">perf · Desempenho</text><rect x="250" y="268" width="105" height="26" fill="#6d4c7d"/><text x="367" y="288" font-family="Georgia,serif" font-size="17" fill="#221a12">1</text>
+<text x="36" y="332" font-family="Georgia,serif" font-size="17" fill="#221a12">refactor · Alterado</text><rect x="250" y="312" width="105" height="26" fill="#7a5c2e"/><text x="367" y="332" font-family="Georgia,serif" font-size="17" fill="#221a12">1</text>
+<text x="36" y="376" font-family="Georgia,serif" font-size="17" fill="#221a12">test · Testes</text><rect x="250" y="356" width="105" height="26" fill="#555555"/><text x="367" y="376" font-family="Georgia,serif" font-size="17" fill="#221a12">1</text>
+</svg>
